@@ -1,8 +1,9 @@
-import Image from 'next/image';
+import SafeImage from "@/components/ui/SafeImage";;
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getOfferById } from '@/lib/selectors';
 import { cities } from '@/mocks/cities';
+import SaveToggle from '@/components/ui/SaveToggle';
 
 interface OfferDetailPageProps {
   params: Promise<{ id: string }>;
@@ -30,7 +31,7 @@ export default async function OfferDetailPage({ params }: OfferDetailPageProps) 
 
       {/* Image */}
       <div className="relative w-full h-64 sm:h-80 rounded-2xl overflow-hidden bg-gray-800 mb-8">
-        <Image
+        <SafeImage
           src={offer.image}
           alt={offer.title}
           fill
@@ -79,12 +80,7 @@ export default async function OfferDetailPage({ params }: OfferDetailPageProps) 
         >
           Claim Offer
         </Link>
-        <button
-          className="flex-1 border border-gray-700 text-white font-semibold py-3 px-6 rounded-full hover:border-amber-400 transition-colors text-center"
-          aria-label="Save this offer (placeholder — Week 4)"
-        >
-          ♡ Save
-        </button>
+        <SaveToggle id={offer.id} variant="detail" />
       </div>
     </div>
   );

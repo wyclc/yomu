@@ -1,5 +1,6 @@
-import Image from 'next/image';
+import SafeImage from '@/components/ui/SafeImage';
 import Link from 'next/link';
+import SaveToggle from '@/components/ui/SaveToggle';
 import type { Service } from '@/types/service';
 
 interface ServiceCardProps {
@@ -14,13 +15,14 @@ export default function ServiceCard({ service }: ServiceCardProps) {
     >
       {/* Image */}
       <div className="relative h-44 bg-gray-800 overflow-hidden">
-        <Image
+        <SafeImage
           src={service.image}
           alt={service.title}
           fill
           sizes="(max-width: 640px) 100vw, 50vw"
           className="object-cover group-hover:scale-105 transition-transform duration-300"
         />
+        <SaveToggle id={service.id} variant="card" />
       </div>
 
       {/* Content */}

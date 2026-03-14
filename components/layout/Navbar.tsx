@@ -23,7 +23,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <span className="text-xl font-black tracking-tight text-white">
+            <span className="text-xl font-black tracking-tight text-white hover:opacity-80 transition-opacity">
               YO<span className="text-amber-400">MOO</span>
             </span>
           </Link>
@@ -34,7 +34,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm text-gray-300 hover:text-white transition-colors font-medium"
+                className="text-sm text-gray-300 hover:text-white transition-colors font-medium border-transparent border-b-2 hover:border-amber-400 py-2"
               >
                 {link.label}
               </Link>

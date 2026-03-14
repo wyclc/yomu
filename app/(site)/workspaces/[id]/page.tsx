@@ -1,8 +1,9 @@
-import Image from 'next/image';
+import SafeImage from "@/components/ui/SafeImage";;
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getWorkspaceById } from '@/lib/selectors';
 import { cities } from '@/mocks/cities';
+import SaveToggle from '@/components/ui/SaveToggle';
 
 interface WorkspaceDetailPageProps {
   params: Promise<{ id: string }>;
@@ -30,7 +31,7 @@ export default async function WorkspaceDetailPage({ params }: WorkspaceDetailPag
 
       {/* Image */}
       <div className="relative w-full h-64 sm:h-80 rounded-2xl overflow-hidden bg-gray-800 mb-8">
-        <Image
+        <SafeImage
           src={workspace.image}
           alt={workspace.title}
           fill
@@ -89,12 +90,7 @@ export default async function WorkspaceDetailPage({ params }: WorkspaceDetailPag
         >
           Book a Day Pass
         </Link>
-        <button
-          className="flex-1 border border-gray-700 text-white font-semibold py-3 px-6 rounded-full hover:border-amber-400 transition-colors text-center"
-          aria-label="Save this workspace (placeholder — Week 4)"
-        >
-          ♡ Save
-        </button>
+        <SaveToggle id={workspace.id} variant="detail" />
       </div>
     </div>
   );

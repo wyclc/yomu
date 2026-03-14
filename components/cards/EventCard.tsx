@@ -1,5 +1,6 @@
-import Image from 'next/image';
+import SafeImage from '@/components/ui/SafeImage';
 import Link from 'next/link';
+import SaveToggle from '@/components/ui/SaveToggle';
 import type { Event } from '@/types/event';
 
 interface EventCardProps {
@@ -14,13 +15,14 @@ export default function EventCard({ event }: EventCardProps) {
     >
       {/* Image */}
       <div className="relative h-44 bg-gray-800 overflow-hidden">
-        <Image
+        <SafeImage
           src={event.image}
           alt={event.title}
           fill
           sizes="(max-width: 640px) 100vw, 50vw"
           className="object-cover group-hover:scale-105 transition-transform duration-300"
         />
+        <SaveToggle id={event.id} variant="card" />
       </div>
 
       {/* Content */}

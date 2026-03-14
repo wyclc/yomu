@@ -1,5 +1,6 @@
-import Image from 'next/image';
+import SafeImage from '@/components/ui/SafeImage';
 import Link from 'next/link';
+import SaveToggle from '@/components/ui/SaveToggle';
 import type { Workspace } from '@/types/workspace';
 
 interface WorkspaceCardProps {
@@ -14,7 +15,7 @@ export default function WorkspaceCard({ workspace }: WorkspaceCardProps) {
     >
       {/* Image */}
       <div className="relative h-44 bg-gray-800 overflow-hidden">
-        <Image
+        <SafeImage
           src={workspace.image}
           alt={workspace.title}
           fill
@@ -26,6 +27,7 @@ export default function WorkspaceCard({ workspace }: WorkspaceCardProps) {
             Sponsored
           </span>
         )}
+        <SaveToggle id={workspace.id} variant="card" />
       </div>
 
       {/* Content */}

@@ -1,5 +1,6 @@
-import Image from 'next/image';
+import SafeImage from '@/components/ui/SafeImage';
 import Link from 'next/link';
+import SaveToggle from '@/components/ui/SaveToggle';
 import type { Offer } from '@/types/offer';
 
 interface OfferCardProps {
@@ -14,7 +15,7 @@ export default function OfferCard({ offer }: OfferCardProps) {
     >
       {/* Image */}
       <div className="relative h-44 bg-gray-800 overflow-hidden">
-        <Image
+        <SafeImage
           src={offer.image}
           alt={offer.title}
           fill
@@ -26,6 +27,7 @@ export default function OfferCard({ offer }: OfferCardProps) {
             Sponsored
           </span>
         )}
+        <SaveToggle id={offer.id} variant="card" />
       </div>
 
       {/* Content */}

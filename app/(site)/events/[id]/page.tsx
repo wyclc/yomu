@@ -1,8 +1,9 @@
-import Image from 'next/image';
+import SafeImage from "@/components/ui/SafeImage";;
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getEventById } from '@/lib/selectors';
 import { cities } from '@/mocks/cities';
+import SaveToggle from '@/components/ui/SaveToggle';
 
 interface EventDetailPageProps {
   params: Promise<{ id: string }>;
@@ -30,7 +31,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
 
       {/* Image */}
       <div className="relative w-full h-64 sm:h-80 rounded-2xl overflow-hidden bg-gray-800 mb-8">
-        <Image
+        <SafeImage
           src={event.image}
           alt={event.title}
           fill
@@ -72,16 +73,11 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
       <div className="flex flex-col sm:flex-row gap-3">
         <button
           className="flex-1 bg-amber-400 text-gray-950 font-bold py-3 px-6 rounded-full hover:bg-amber-300 transition-colors text-center"
-          aria-label="Register for this event (placeholder)"
+          aria-label="Register for this event"
         >
           Register Interest
         </button>
-        <button
-          className="flex-1 border border-gray-700 text-white font-semibold py-3 px-6 rounded-full hover:border-amber-400 transition-colors text-center"
-          aria-label="Save this event (placeholder — Week 4)"
-        >
-          ♡ Save
-        </button>
+        <SaveToggle id={event.id} variant="detail" />
       </div>
     </div>
   );
